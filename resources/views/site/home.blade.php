@@ -6,6 +6,7 @@
 
 @section('content')
 
+@if(!\Route::is('site.carousel'))
 {{-- @include('site.inc.popup') --}}
 
 <!-- POP UP TEMPORÁRIO -->
@@ -24,6 +25,7 @@
 </div>
 
 <!--  -->
+@endif
 
 @if($imagens->isNotEmpty())
 <section>
@@ -103,12 +105,9 @@
           <div class="inside-box">
             <img src="{{ asset('img/appointment.png') }}" class="inside-img" alt="Agendamento | Core-SP" />
             <h3 class="text-uppercase mt-3 branco light h3-box mb-3">Serviços ao<br class="hide-992" /> Representante Comercial</h3>
-            <a href="/agendamento" class="d-inline h-100">
+            <a href="/agendamento" class="d-inline">
               <button class="btn-box azul-escuro">Acessar</button>
             </a>
-            <!-- <a href="/agendamento-consulta" class="d-inline h-100">
-              <button class="btn-box btn-box-little azul-escuro">Consultar</button>
-            </a> -->
           </div>
         </div>
       </div>
@@ -129,13 +128,24 @@
       <div class="col-lg-3 col-sm-6 pb-15">
         <div class="box text-center {{ isset($itens_home['cards_1']) ? '' : 'azul-escuro-bg' }}" style="{{ isset($itens_home['cards_1']) ? 'background-color:'.$itens_home['cards_1'] : '' }}">
           <div class="inside-box">
+            <img src="{{ asset('img/icone_novo_calculadora.png') }}" class="inside-img" alt="Calculadora de rescisão | Core-SP" />
+            <h3 class="text-uppercase mt-3 branco light h3-box mb-3">Calculadora de<br class="hide-992" /> rescisão</h3>
+            <a href="/calculadora" class="d-inline">
+              <button class="btn-box azul-escuro">Acessar</button>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-sm-6 pb-15">
+        <div class="box text-center {{ isset($itens_home['cards_2']) ? '' : 'azul-bg' }}" style="{{ isset($itens_home['cards_2']) ? 'background-color:'.$itens_home['cards_2'] : '' }}">
+          <div class="inside-box">
             <img src="{{ asset('img/001-work.png') }}" class="inside-img" alt="Balcão de Oportunidades | Core-SP" />
             <h3 class="text-uppercase mt-3 branco light h3-box mb-3">Balcão de<br class="hide-992" /> Oportunidades</h3>
             <a href="/balcao-de-oportunidades" class="d-inline h-100">
-              <button class="btn-box azul-escuro">Acessar</button>
+              <button class="btn-box azul">Acessar</button>
             </a>
             <a href="/anunciar-vaga" class="d-inline h-100">
-              <button class="btn-box btn-box-little azul-escuro">Anunciar</button>
+              <button class="btn-box btn-box-little azul">Anunciar</button>
             </a>
           </div>
         </div>
@@ -153,33 +163,33 @@
       </div>
       <div class="col-lg-3 col-sm-6 text-right pb-15">
         <a href="/simulador" class="d-block h-100">
-          <div class="box text-center {{ isset($itens_home['cards_2']) ? '' : 'azul-bg' }}" style="{{ isset($itens_home['cards_2']) ? 'background-color:'.$itens_home['cards_2'] : '' }}">
+          <div class="box text-center {{ isset($itens_home['cards_1']) ? '' : 'azul-escuro-bg' }}" style="{{ isset($itens_home['cards_1']) ? 'background-color:'.$itens_home['cards_1'] : '' }}">
             <div class="inside-box">
               <img src="{{ asset('img/001-paper.png') }}" class="inside-img" alt="Simulador | Core-SP">
               <h3 class="text-uppercase mt-3 branco light h3-box mb-3">Simulador de<br class="hide-992" /> valores</h3>
-              <button class="btn-box azul">Simular</button>
+              <button class="btn-box azul-escuro">Simular</button>
             </div>
           </div>
         </a>
       </div>
       <div class="col-lg-3 col-sm-6 pb-15">
         <a href="/consulta-de-situacao" class="d-block">
-          <div class="box text-center {{ isset($itens_home['cards_1']) ? '' : 'azul-escuro-bg' }}" style="{{ isset($itens_home['cards_1']) ? 'background-color:'.$itens_home['cards_1'] : '' }}">
+          <div class="box text-center {{ isset($itens_home['cards_2']) ? '' : 'azul-bg' }}" style="{{ isset($itens_home['cards_2']) ? 'background-color:'.$itens_home['cards_2'] : '' }}">
             <div class="inside-box">
               <img src="{{ asset('img/file.png') }}" class="inside-img" alt="Consulta de Ativos | Core-SP">
               <h3 class="text-uppercase mt-3 branco light h3-box mb-3">Consulta<br class="hide-992" /> Pública</h3>
-              <button class="btn-box azul-escuro">Consultar</button>
+              <button class="btn-box azul">Consultar</button>
             </div>
           </div>
         </a>
       </div>
       <div class="col-lg-3 col-sm-6 pb-15">
         <a href="/cartilha-do-representante" class="d-block h-100">
-          <div class="box text-center {{ isset($itens_home['cards_2']) ? '' : 'azul-bg' }}" style="{{ isset($itens_home['cards_2']) ? 'background-color:'.$itens_home['cards_2'] : '' }}">
+          <div class="box text-center {{ isset($itens_home['cards_1']) ? '' : 'azul-escuro-bg' }}" style="{{ isset($itens_home['cards_1']) ? 'background-color:'.$itens_home['cards_1'] : '' }}">
             <div class="inside-box">
               <img src="{{ asset('img/open-book.png') }}" class="inside-img" alt="Cartilha do Representante | Core-SP" />
               <h3 class="text-uppercase mt-3 branco light h3-box mb-3">Cartilha do<br class="hide-992" /> Representante</h3>
-              <button class="btn-box azul">Visualizar</button>
+              <button class="btn-box azul-escuro">Visualizar</button>
             </div>
           </div>
         </a>
@@ -199,11 +209,11 @@
 
       <div class="col-lg-3 col-sm-6 pb-15">
         <a href="{{ route('agenda-institucional') }}" class="d-block h-100">
-          <div class="box text-center {{ isset($itens_home['cards_1']) ? '' : 'azul-escuro-bg' }}" style="{{ isset($itens_home['cards_1']) ? 'background-color:'.$itens_home['cards_1'] : '' }}">
+          <div class="box text-center {{ isset($itens_home['cards_2']) ? '' : 'azul-bg' }}" style="{{ isset($itens_home['cards_2']) ? 'background-color:'.$itens_home['cards_2'] : '' }}">
             <div class="inside-box">
               <img src="{{ asset('img/appointment.png') }}" class="inside-img" alt="Serviços do Atendimento" />
               <h3 class="text-uppercase mt-3 branco light h3-box mb-3">Agenda<br class="hide-992" /> Institucional</h3>
-              <button href="#" class="btn-box azul-escuro">ACESSAR</button>
+              <button href="#" class="btn-box azul">ACESSAR</button>
             </div>
           </div>
         </a>
@@ -211,7 +221,7 @@
 
       <div class="col-lg-3 col-sm-6 pb-15">
         <a href="https://core-sp.implanta.net.br/portaltransparencia/#publico/inicio" class="d-block h-100">
-          <div class="box text-center {{ isset($itens_home['cards_2']) ? '' : 'azul-bg' }}" style="{{ isset($itens_home['cards_2']) ? 'background-color:'.$itens_home['cards_2'] : '' }}">
+          <div class="box text-center {{ isset($itens_home['cards_1']) ? '' : 'azul-escuro-bg' }}" style="{{ isset($itens_home['cards_1']) ? 'background-color:'.$itens_home['cards_1'] : '' }}">
             <div class="inside-box">
               <img src="{{ asset('img/icone-portal-da-transparencia.png') }}" class="inside-img" alt="Portal da transparência" />
               <h3 class="text-uppercase mt-3 branco light h3-box mb-3">Portal da <br class="hide-992" /> Transparência</h3>
@@ -223,11 +233,11 @@
 
       <div class="col-lg-3 col-sm-6 pb-15">
         <a href="https://core-sp.implanta.net.br/portaltransparencia/#OUV/Home" class="d-block h-100">
-          <div class="box text-center {{ isset($itens_home['cards_1']) ? '' : 'azul-escuro-bg' }}" style="{{ isset($itens_home['cards_1']) ? 'background-color:'.$itens_home['cards_1'] : '' }}">
+          <div class="box text-center {{ isset($itens_home['cards_2']) ? '' : 'azul-bg' }}" style="{{ isset($itens_home['cards_2']) ? 'background-color:'.$itens_home['cards_2'] : '' }}">
             <div class="inside-box">
               <img src="{{ asset('img/icone-denuncie.png') }}" class="inside-img" alt="Exercício ilegal da profissão" />
               <h3 class="text-uppercase mt-3 branco light h3-box mb-3">Denuncie o Exercício<br class="hide-992" /> Ilegal da Profissão</h3>
-              <button href="#" class="btn-box azul-escuro">ACESSAR</button>
+              <button href="#" class="btn-box azul">ACESSAR</button>
             </div>
           </div>
         </a>
@@ -239,7 +249,7 @@
             <div class="inside-box">
               <img src="{{ asset('img/icone-termo.png') }}" class="inside-img" alt="Termo de Consentimento" />
               <h3 class="text-uppercase mt-3 branco light h3-box mb-3">Termo de Consentimento</h3>
-              <button href="#" class="btn-box azul-escuro">ACESSAR</button>
+              <button href="#" class="btn-box azul">ACESSAR</button>
             </div>
           </div>
         </a>
@@ -247,7 +257,7 @@
 
       <div class="col-lg-3 col-sm-6 pb-15">
         <a href="/cartilha-de-prevencao-ao-assedio-moral-e-sexual" class="d-block h-100">
-          <div class="box text-center {{ isset($itens_home['cards_2']) ? '' : 'azul-bg' }}" style="{{ isset($itens_home['cards_2']) ? 'background-color:'.$itens_home['cards_2'] : '' }}">
+          <div class="box text-center {{ isset($itens_home['cards_1']) ? '' : 'azul-escuro-bg' }}" style="{{ isset($itens_home['cards_1']) ? 'background-color:'.$itens_home['cards_1'] : '' }}">
             <div class="inside-box">
               <img src="{{ asset('img/icone-cartilha-prevencao.png') }}" class="inside-img" alt="Cartilha de Prevenção ao Assédio Moral e Sexual" />
               <h3 class="text-uppercase mt-3 branco light h3-box mb-3">Cartilha de Prevenção ao Assédio Moral e Sexual</h3>
@@ -259,11 +269,11 @@
 
       <div class="col-lg-3 col-sm-6 pb-15">
         <a href="/relatorio-de-gestao-core-sp-2024" class="d-block h-100">
-          <div class="box text-center {{ isset($itens_home['cards_1']) ? '' : 'azul-escuro-bg' }}" style="{{ isset($itens_home['cards_1']) ? 'background-color:'.$itens_home['cards_1'] : '' }}">
+          <div class="box text-center {{ isset($itens_home['cards_2']) ? '' : 'azul-bg' }}" style="{{ isset($itens_home['cards_2']) ? 'background-color:'.$itens_home['cards_2'] : '' }}">
             <div class="inside-box">
               <img src="{{ asset('img/icone-relatorio-gestao.png') }}" class="inside-img" alt="Relatório de Gestão" />
               <h3 class="text-uppercase mt-3 branco light h3-box mb-3">Relatório de <br class="hide-992" /> Gestão</h3>
-              <button href="#" class="btn-box azul-escuro">ACESSAR</button>
+              <button href="#" class="btn-box azul">ACESSAR</button>
             </div>
           </div>
         </a>
@@ -271,7 +281,7 @@
 
       <div class="col-lg-3 col-sm-6 pb-15">
         <a href="/livro-lei-codigo-de-etica-e-disciplina-dos-representantes-comerciais" class="d-block h-100">
-          <div class="box text-center {{ isset($itens_home['cards_2']) ? '' : 'azul-bg' }}" style="{{ isset($itens_home['cards_2']) ? 'background-color:'.$itens_home['cards_2'] : '' }}">
+          <div class="box text-center {{ isset($itens_home['cards_1']) ? '' : 'azul-escuro-bg' }}" style="{{ isset($itens_home['cards_1']) ? 'background-color:'.$itens_home['cards_1'] : '' }}">
             <div class="inside-box">
               <img src="{{ asset('img/icone-livro-lei.png') }}" class="inside-img" alt="Livro Lei: Código de Ética e Disciplina dos Representantes Comerciais" />
               <h3 class="text-uppercase mt-3 branco light h3-box mb-3">Livro Lei: <br>Código de Ética e Disciplina dos Representantes Comerciais</h3>
