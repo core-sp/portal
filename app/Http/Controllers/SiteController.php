@@ -110,4 +110,14 @@ class SiteController extends Controller
 
         return view('site.agenda-institucional', compact('resultados', 'data'));
     }
+
+    public function homologados(Request $request)
+    {
+        if(!in_array($request->ip(), explode(',', env('IPS_EXTERNOS'))))
+            return null;
+
+        $this->service->getService('Representante')->criarRepresentante($request->all());
+
+        return response()->json([], 201);
+    }
 }

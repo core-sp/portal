@@ -452,6 +452,8 @@ Route::middleware(['block_ip'])->group(function () {
         return redirect('/parcerias');
     });
 
+    Route::post('homologados', 'SiteController@homologados')->name('server.homologados');
+
     // Páginas (deve ser inserido no final do arquivo de rotas)
     Route::get('{slug}', 'PaginaController@show')->name('paginas.site');
   });
