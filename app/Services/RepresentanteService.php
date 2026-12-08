@@ -99,7 +99,7 @@ class RepresentanteService implements RepresentanteServiceInterface {
             return null;
 
         try {
-            $rc = Representante::create([
+            Representante::create([
                 'nome' => $dados['NOME'],
                 'ass_id' => $dados['ASS_ID'],
                 'registro_core' => $dados['REGISTRO'],
@@ -113,6 +113,6 @@ class RepresentanteService implements RepresentanteServiceInterface {
             \Log::error('[Erro: '.$e->getMessage().'], [Código: '.$e->getCode().'], [Arquivo: '.$e->getFile().'], [Linha: '.$e->getLine().']');
         }
         
-        \Log::channel('interno')->info('[Rotina Portal - Criado Homologado] - ' . json_encode($rc->toArray(), JSON_FORCE_OBJECT));
+        // \Log::channel('interno')->info('[Rotina Portal - Criado Homologado] - ' . json_encode($rc->toArray(), JSON_FORCE_OBJECT));
     }
 }
