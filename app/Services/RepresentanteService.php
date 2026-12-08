@@ -98,17 +98,21 @@ class RepresentanteService implements RepresentanteServiceInterface {
         if($total > 0)
             return null;
 
-        $rc = Representante::create([
-            'nome' => $dados['NOME'],
-            'ass_id' => $dados['ASS_ID'],
-            'registro_core' => $dados['REGISTRO'],
-            'cpf_cnpj' => $cpfCnpj,
-            'email' => $dados['EMAIL'],
-            'ativo' => 0,
-            'aceite' => 0,
-            'password' => bcrypt(strval(time()) . $cpfCnpj)
-        ]);
-
+        try {
+            $rc = Representante::create([
+                'nome' => $dados['NOME'],
+                'ass_id' => $dados['ASS_ID'],
+                'registro_core' => $dados['REGISTRO'],
+                'cpf_cnpj' => $cpfCnpj,
+                'email' => $dados['EMAIL'],
+                'ativo' => 0,
+                'aceite' => 0,
+                'password' => bcrypt(strval(time()) . $cpfCnpj)
+            ]);
+        } catch (\Exception $e) {
+            \Log::error('[Erro: '.$e->getMessage().'], [Código: '.$e->getCode().'], [Arquivo: '.$e->getFile().'], [Linha: '.$e->getLine().']');
+        }
+        
         \Log::channel('interno')->info('[Rotina Portal - Criado Homologado] - ' . json_encode($rc->toArray(), JSON_FORCE_OBJECT));
     }
 }
