@@ -92,17 +92,19 @@ class RepresentanteService implements RepresentanteServiceInterface {
     {
         \Log::channel('interno')->info('[Rotina Portal - Recebido Homologado] - ' . json_encode($dados, JSON_FORCE_OBJECT));
 
-        $cpfCnpj = apenasNumerosLetras($dados['CPF_CNPJ']);
-        $total = Representante::where('cpf_cnpj', $cpfCnpj)->withTrashed()->count();
-
-        if($total > 0)
-            return null;
-
         try {
+            $dados = is_array($dados) ? $dados : json_decode($dados, true);
+
+            $cpfCnpj = apenasNumerosLetras($dados['CPF_CNPJ']);
+            $total = Representante::where('cpf_cnpj', $cpfCnpj)->withTrashed()->count();
+
+            if($total > 0)
+                return null;
+
             Representante::create([
                 'nome' => $dados['NOME'],
                 'ass_id' => $dados['ASS_ID'],
-                'registro_core' => $dados['REGISTRO'],
+                'registro_core' => apenasNumeros($dados['REGISTRO']),
                 'cpf_cnpj' => $cpfCnpj,
                 'email' => $dados['EMAIL'],
                 'ativo' => 0,
